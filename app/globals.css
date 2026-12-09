@@ -269,3 +269,64 @@ textarea.input { resize: vertical; line-height: 1.5; }
   background: #fffaeb; color: #93370d; border-bottom: 1px solid #fedf89;
   text-align: center; font-size: 13px; padding: 9px 16px;
 }
+/* ---------- Compact footer ---------- */
+.app-footer {
+  margin-top: 24px;
+  padding: 14px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #94a3b8;
+  background: #0f172a;
+  border-top: 2px solid transparent;
+  border-image: linear-gradient(90deg, #6366f1, #0ea5e9, #22d3ee) 1;
+}
+.app-footer p { margin: 0; }
+.af-line { color: #e2e8f0; margin-bottom: 4px !important; }
+.af-line strong { color: #67e8f9; }
+.af-badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: linear-gradient(90deg, #6366f1, #0ea5e9);
+  border-radius: 999px;
+}
+.af-dot { margin: 0 6px; opacity: 0.5; }
+.app-footer a {
+  color: #67e8f9;
+  font-weight: 600;
+  text-decoration: none;
+}
+.app-footer a:hover { text-decoration: underline; }
+
+/* ---------- Slim action bar ---------- */
+.action-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid #e2e8f0;
+}
+.ab-copy {
+  margin: 0;
+  font-size: 12px;
+  color: #64748b;
+}
+.action-bar .btn {
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .app-footer { font-size: 12px; padding: 12px; }
+  .ab-copy { font-size: 11px; }
+}

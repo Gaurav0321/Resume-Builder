@@ -10,6 +10,7 @@ import ResumePreview from "../components/ResumePreview";
 import { DownloadIcon } from "../components/Icons";
 import { createDefaultResume, newSection } from "../lib/sectionTypes";
 import { pdfFileName } from "../lib/resumeUtils";
+const CONTACT_EMAIL = "gauarvawale2119@gmail.com";
 
 export default function Home() {
   const { user, loading, signInWithGoogle, logout } = useAuth();
@@ -231,7 +232,7 @@ export default function Home() {
         </div>
       </main>
 
-      <footer className="site-footer">
+      {/* <footer className="site-footer">
         <p className="sf-brand">
           Designed &amp; developed by <strong>Gaurav Awale</strong>
           <span className="sf-dot">•</span>Pune, India
@@ -250,7 +251,28 @@ export default function Home() {
             <DownloadIcon /> {busy ? "Creating PDF…" : "Download PDF"}
           </button>
         </div>
+      </footer> */}
+
+     <footer className="app-footer">
+        <p className="af-line">
+          <span className="af-badge">v3</span>
+          Designed &amp; developed by <strong>Gaurav Awale</strong>
+          <span className="af-dot">•</span>Pune, India
+        </p>
+        <p className="af-text">
+          For feedback, collaborations, or custom development inquiries, reach out at{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        </p>
       </footer>
+
+      <div className="action-bar">
+        <p className="ab-copy">
+          © {new Date().getFullYear()} Resume Builder v3 · Gaurav Awale
+        </p>
+        <button className="btn btn-primary" onClick={handleDownload} disabled={busy}>
+          <DownloadIcon /> {busy ? "Creating PDF…" : "Download PDF"}
+        </button>
+      </div>
     </>
   );
 }
