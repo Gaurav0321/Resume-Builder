@@ -23,8 +23,17 @@ const s = StyleSheet.create({
     paddingBottom: 8, marginBottom: 2,
     borderBottomWidth: 2, borderBottomColor: ACCENT,
   },
-  name: { fontSize: 25, fontFamily: "Helvetica-Bold", color: TEXT, letterSpacing: 0.3 },
-  role: { fontSize: 12.5, color: ACCENT, marginTop: 2, fontFamily: "Helvetica-Bold" },
+  // CHANGED: explicit lineHeight + marginBottom so the large name never
+  // collides with the role line underneath it
+  name: {
+    fontSize: 25, fontFamily: "Helvetica-Bold", color: TEXT, letterSpacing: 0.3,
+    lineHeight: 1.2, marginBottom: 3,
+  },
+  // CHANGED: marginTop 2 -> 0 (spacing now comes from name), added lineHeight
+  role: {
+    fontSize: 12.5, color: ACCENT, marginTop: 0,
+    fontFamily: "Helvetica-Bold", lineHeight: 1.3,
+  },
   contact: { fontSize: 9.3, color: MUTED, marginTop: 6, lineHeight: 1.5 },
   sep: { color: "#9ca3af" },
   link: { color: ACCENT, textDecoration: "none" },

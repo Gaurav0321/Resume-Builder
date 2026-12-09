@@ -41,16 +41,16 @@ body {
 
 /* ---------- Layout ---------- */
 .layout {
-  max-width: 1400px; margin: 0 auto; padding: 24px 24px 120px;
+  max-width: 1400px; margin: 0 auto; padding: 24px 24px 24px;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 28px; align-items: start;
 }
 @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } }
-.editor { display: flex; flex-direction: column; gap: 18px; }
+.editor { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .preview-col {
   position: sticky; top: 86px;
   max-height: calc(100vh - 200px); overflow: auto;
-  border-radius: 8px;
+  border-radius: 8px; min-width: 0;
 }
 @media (max-width: 1000px) { .preview-col { position: static; max-height: none; } }
 .preview-label {
@@ -64,6 +64,7 @@ body {
   border-radius: 16px; padding: 20px;
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
   display: flex; flex-direction: column; gap: 16px;
+  min-width: 0;
 }
 .card-title { font-size: 16px; font-weight: 700; margin: 0; }
 .card-sub { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
@@ -80,8 +81,8 @@ body {
 .sec-body { display: flex; flex-direction: column; gap: 14px; }
 
 /* ---------- Form fields ---------- */
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-@media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+/* CHANGED: columns now reflow by available width (not only at 600px) */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
 .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .field-label { font-size: 13px; font-weight: 600; color: #344054; }
 .field-label .req { color: var(--danger); margin-left: 2px; }
@@ -91,6 +92,7 @@ body {
   width: 100%; font: inherit; font-size: 14px; color: var(--ink);
   background: #fff; border: 1px solid #d0d5dd; border-radius: 10px;
   padding: 10px 12px; transition: border-color 0.15s, box-shadow 0.15s;
+  min-width: 0; max-width: 100%;
 }
 .input:hover { border-color: #98a2b3; }
 .input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
@@ -112,8 +114,9 @@ textarea.input { resize: vertical; line-height: 1.5; }
   font-size: 12px; font-weight: 700; color: var(--brand-dark);
   background: var(--brand-soft); padding: 3px 10px; border-radius: 999px;
 }
-.row-inline { display: flex; gap: 10px; align-items: flex-end; }
-.row-inline .field { flex: 1; }
+/* CHANGED: fields wrap instead of overflowing on narrow screens */
+.row-inline { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.row-inline .field { flex: 1 1 160px; }
 .hint-box {
   font-size: 12.5px; color: #475467; background: var(--brand-soft);
   border-radius: 10px; padding: 10px 12px; line-height: 1.5;
@@ -166,7 +169,7 @@ textarea.input { resize: vertical; line-height: 1.5; }
   box-shadow: 0 10px 30px rgba(16, 24, 40, 0.14); border-radius: 4px;
 }
 .paper h1, .paper h2, .paper p, .paper ul { margin: 0; }
-.p-name { font-size: 2.2em; font-weight: 700; text-align: center; }
+.p-name { font-size: 2.2em; font-weight: 700; text-align: center; line-height: 1.2; }
 .p-role { font-size: 1.15em; text-align: center; margin-top: 0.2em; color: #333; }
 .p-contact { font-size: 0.95em; text-align: center; margin-top: 0.5em; color: #333; }
 .p-contact span:not(:first-child)::before { content: "|"; margin: 0 0.6em; color: #888; }
@@ -205,7 +208,7 @@ textarea.input { resize: vertical; line-height: 1.5; }
 
 /* ---------- Login screen ---------- */
 .login-wrap {
-  min-height: 100vh; display: grid; place-items: center; padding: 24px;
+  min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px;
   background: radial-gradient(circle at 20% 10%, #e0e7ff 0, transparent 45%),
               radial-gradient(circle at 85% 90%, #ede9fe 0, transparent 45%), var(--bg);
 }
@@ -240,7 +243,7 @@ textarea.input { resize: vertical; line-height: 1.5; }
 .login-note { margin: 20px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
 
 /* ---------- Splash ---------- */
-.splash { min-height: 100vh; display: grid; place-items: center; }
+.splash { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; }
 .spinner {
   width: 34px; height: 34px; border-radius: 50%;
   border: 3px solid var(--brand-soft); border-top-color: var(--brand);
@@ -299,6 +302,7 @@ textarea.input { resize: vertical; line-height: 1.5; }
   color: #67e8f9;
   font-weight: 600;
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 .app-footer a:hover { text-decoration: underline; }
 
@@ -326,7 +330,42 @@ textarea.input { resize: vertical; line-height: 1.5; }
   font-size: 13px;
 }
 
+/* ---------- Mobile Edit / Preview tabs (NEW) ---------- */
+.mobile-tabs { display: none; }
+@media (max-width: 1000px) {
+  .mobile-tabs {
+    display: flex; gap: 6px; padding: 10px 12px;
+    position: sticky; top: 65px; z-index: 15; background: var(--bg);
+  }
+  .mobile-tabs button {
+    flex: 1; font: inherit; font-weight: 600; padding: 9px; cursor: pointer;
+    border-radius: 10px; border: 1px solid #d0d5dd; background: #fff; color: #344054;
+  }
+  .mobile-tabs button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .layout.show-edit .preview-col { display: none; }
+  .layout.show-preview .editor { display: none; }
+}
+
+/* ---------- Small screens ---------- */
 @media (max-width: 600px) {
   .app-footer { font-size: 12px; padding: 12px; }
   .ab-copy { font-size: 11px; }
+
+  .topbar-inner { padding: 10px 12px; gap: 8px; }
+  .topbar h1 { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar-right { gap: 6px; flex: none; }
+  .btn-outline { padding: 6px 10px; font-size: 13px; }
+  .mobile-tabs { top: 57px; }
+
+  .layout { padding: 12px 12px 24px; gap: 16px; }
+  .card { padding: 14px; border-radius: 12px; }
+  .icon-btn { width: 30px; height: 30px; }
+
+  /* 16px stops iOS Safari from zooming in when an input is focused */
+  .input, .title-input { font-size: 16px; }
+
+  .ab-copy { display: none; }
+  .action-bar { padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+  .action-bar .btn { width: 100%; }
+  .login-card { padding: 28px 20px; }
 }
